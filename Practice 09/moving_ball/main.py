@@ -1,19 +1,13 @@
-
 import pygame
-from ball import draw_ball, move_ball
+from ball import draw_ball, RADIUS, STEP
 
 pygame.init()
 
 WIDTH, HEIGHT = 600, 400
-WHITE = (255, 255, 255)
-
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
-pygame.display.set_caption("Moving Ball Game")
-
 clock = pygame.time.Clock()
 
-x = WIDTH // 2
-y = HEIGHT // 2
+x, y = WIDTH // 2, HEIGHT // 2
 
 running = True
 
@@ -22,12 +16,26 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-        elif event.type == pygame.KEYDOWN:
-            x, y = move_ball(
-                x, y, event.key, WIDTH, HEIGHT
-            )
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT:
+                x -= STEP
+            if event.key == pygame.K_RIGHT:
+                x += STEP
+            if event.key == pygame.K_UP:
+                y -= STEP
+            if event.key == pygame.K_DOWN:
+                y += STEP
 
-    screen.fill(WHITE)
+    if x - RADIUS > WIDTH:
+        x = -RADIUS
+    if x + RADIUS < 0:
+        x = WIDTH + RADIUS
+    if y - RADIUS > HEIGHT:
+        y = -RADIUS
+    if y + RADIUS < 0:
+        y = HEIGHT + RADIUS
+
+    screen.fill((255, 255, 255))
     draw_ball(screen, x, y)
 
     pygame.display.flip()

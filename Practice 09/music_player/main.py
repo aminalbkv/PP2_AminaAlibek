@@ -91,7 +91,7 @@ while running:
         screen.blit(text, text.get_rect(center=(325, 405 + i * 25)))
 
     pygame.display.flip()
-    clock.tick(60)
+    
 
 pygame.mixer.music.stop()
 pygame.quit()

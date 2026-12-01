@@ -14,8 +14,8 @@ cur.execute(
 )
 
 conn.commit()
-
+ 
 cur.close()
 conn.close()
-
+ 
 print("Contact added successfully!")

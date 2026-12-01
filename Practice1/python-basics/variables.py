@@ -12,6 +12,8 @@ print(type(name))
 print(type(age))
 print(type(height))
 
+
+
 # My variables 
 
 student_name = "Amina"
@@ -41,4 +43,5 @@ university = "KBTU"
 print("Name:",name)
 print("Age:",age)
 print("University:",university)
+
 
